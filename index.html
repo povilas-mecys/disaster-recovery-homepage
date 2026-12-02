@@ -41,6 +41,7 @@
         --space-5: 2.5rem;
         --space-6: 3rem;
         --space-7: 3.5rem;
+        --space-8: 4rem;
 
         --border-rounded: 2px;
         --mq-xxl: 1370px;
@@ -194,7 +195,7 @@
       }
 
       .alert {
-        display: grid;
+        display: none;
         gap: var(--space-1);
         padding: var(--space-3);
         border-radius: var(--border-rounded);
@@ -274,7 +275,13 @@
         min-height: 80vh;
         padding: var(--space-7) var(--space-3);
         background-color: var(--color-black);
-        background-image: linear-gradient(to bottom, color-mix(in srgb, var(--color-black) 25%, transparent) 50%, var(--color-black)), url(bg.jpg);
+        background-image:
+          linear-gradient(
+            to bottom,
+            color-mix(in srgb, var(--color-black) 25%, transparent) 50%,
+            var(--color-black)
+          ),
+          url(bg.jpg);
         background-position: bottom center;
         background-size: cover;
 
@@ -320,7 +327,8 @@
           padding: var(--space-3);
           border-radius: var(--border-rounded);
           background: var(--color-white);
-          box-shadow: 0 10px 30px color-mix(in srgb, var(--color-black) 18%, transparent);
+          box-shadow: 0 10px 30px
+            color-mix(in srgb, var(--color-black) 18%, transparent);
           color: var(--color-brown);
 
           @media (min-width: 740px) {
@@ -328,7 +336,6 @@
           }
 
           @media (min-width: 980px) {
-            min-height: 40vh;
             padding: var(--space-7);
           }
         }
@@ -338,9 +345,9 @@
           flex-direction: column;
           gap: var(--space-1);
           margin: calc(-1 * var(--space-2)) var(--space-3) 0;
-          padding: var(--space-7) var(--space-4) var(--space-5);
+          padding: var(--space-8) var(--space-4) var(--space-8);
           border-radius: var(--border-rounded);
-          background: color-mix(in srgb, var(--color-red) 80%, transparent);
+          background: color-mix(in srgb, var(--color-brown) 80%, transparent);
           box-shadow: 0 0 16px var(--color-black);
           color: var(--color-white);
 
@@ -350,7 +357,10 @@
             font-family: var(--font-sans);
             font-size: var(--font-lg);
             text-align: center;
-
+          }
+          p {
+            text-align: center;
+            font-style: italic;
             &::after {
               content: '';
               display: block;
@@ -371,17 +381,17 @@
             @media (min-width: 740px) {
               grid-template-columns: repeat(2, 1fr);
               padding-inline: var(--space-2);
-              padding-block-end: var(--space-4);
-              border-bottom: 1px solid var(--color-red);
             }
             & li {
               font-family: var(--font-sans);
               font-size: var(--font-md);
-              gap: var(--space-1);
+              position: relative;
+              padding-left: 1.5em;
               color: color-mix(in srgb, var(--color-white) 80%, transparent);
               &::before {
                 content: '\2192';
-                margin-right: 8px;
+                position: absolute;
+                left: 0;
               }
 
               & a {
@@ -389,11 +399,11 @@
                 font-weight: bold;
                 text-decoration-line: underline;
                 &:hover {
-                  color: var(--color-black);
-                  text-decoration-color: var(--color-black);
+                  color: var(--color-red);
+                  text-decoration-color: var(--color-red);
                 }
                 &:active {
-                  color: var(--color-black);
+                  color: var(--color-red);
                 }
               }
             }
@@ -405,7 +415,10 @@
         display: grid;
         gap: var(--space-3);
         padding-block: var(--space-7) var(--space-5);
-        padding-inline: max(var(--space-2), (100% - var(--mq-xxl)) / 2 + var(--space-2));
+        padding-inline: max(
+          var(--space-2),
+          (100% - var(--mq-xxl)) / 2 + var(--space-2)
+        );
         background: var(--color-brown);
         color: var(--color-beige);
         font-family: var(--font-sans);
@@ -464,7 +477,8 @@
 
         & > small {
           padding-top: var(--space-3);
-          border-top: 2px solid color-mix(in srgb, var(--color-brown) 90%, var(--color-white));
+          border-top: 2px solid
+            color-mix(in srgb, var(--color-brown) 90%, var(--color-white));
           color: var(--color-lbeige);
 
           @media (min-width: 980px) {
@@ -491,50 +505,67 @@
           <div class="alert" role="status" aria-labelledby="status-title">
             <h2 id="status-title">Technical Failover</h2>
             <p>
-              Brown is experiencing a technical failover affecting <a href="#">www.brown.edu</a> and some department sites. Our OIT and University
-              Communications teams are restoring service as quickly as they can. Campus is open, and classes, exams and operations continue as scheduled.
+              Brown is experiencing a technical failover affecting
+              <a href="#">www.brown.edu</a> and some department sites. Our OIT
+              and University Communications teams are restoring service as
+              quickly as they can. Campus is open, and classes, exams and
+              operations continue as scheduled.
             </p>
             <p>
               <small>
-                Updated <time datetime="2026-10-08T14:15:00-04:00">Oct. 8, 2:15 p.m. ET</time> · Next update by
+                Updated
+                <time datetime="2026-10-08T14:15:00-04:00"
+                  >Oct. 8, 2:15 p.m. ET</time
+                >
+                · Next update by
                 <time datetime="2026-10-08T16:15:00-04:00">4:15 p.m. ET</time>
               </small>
             </p>
           </div>
-          <small>Eyebrow · Brown University · Type Scale</small>
+
           <h1>Heading 1 · Display/H1</h1>
-          <h2>Heading 2 · Heading/H2</h2>
-          <h3>Heading 3 · Heading/H3</h3>
-          <h4>Heading 4 · Heading/H4</h4>
-          <h5>Heading 5 · Heading/H5</h5>
-          <h6>Heading 6 · Heading/H6</h6>
-          <p>Intro · Body/Intro. Classes, exams and campus operations continue as scheduled.</p>
+
           <p>
-            Paragraph · Body/Default. Teams from OIT and University Communications are moving the sites to backup systems. Links:
-            <a href="#alerts">default</a>, <a href="#alerts">hover</a> and <a href="#alerts">focus</a>. Inline <strong>strong</strong>, <em>emphasis</em> and
-            <small>small · Caption/Default</small>.
+            Intro · Body/Intro. Classes, exams and campus operations continue as
+            scheduled.
           </p>
-          <ul>
-            <li>Unordered list · Body/Default</li>
-            <li>Markers use text/accent</li>
-          </ul>
-          <ol>
-            <li>Ordered list · Body/Default</li>
-            <li>Numbers use text/accent</li>
-          </ol>
+          <p>
+            Paragraph · Body/Default. Teams from OIT and University
+            Communications are moving the sites to backup systems. Links:
+            <a href="#alerts">default</a>, <a href="#alerts">hover</a> and
+            <a href="#alerts">focus</a>. Inline <strong>strong</strong>,
+            <em>emphasis</em> and <small>small · Caption/Default</small>.
+          </p>
+
           <figure>
-            <blockquote><p>“We will post the next update here by 4:15 p.m.” · Display/Quote</p></blockquote>
-            <figcaption>University Communications · Label/Quote Author</figcaption>
+            <blockquote>
+              <p>
+                “We will post the next update here by 4:15 p.m.” · Display/Quote
+              </p>
+            </blockquote>
+            <figcaption>
+              University Communications · Label/Quote Author
+            </figcaption>
           </figure>
         </article>
 
         <aside aria-labelledby="links-title">
           <h2 id="links-title">Essential Services & Helpful Links</h2>
+          <p>
+            Intro · Body/Intro. Classes, exams and campus operations continue as
+            scheduled.
+          </p>
           <ul role="list">
             <li><a href="#">Canvas</a> — Course materials and assignments</li>
-            <li><a href="#">Workday</a> — HR, payroll, and administrative tasks</li>
-            <li><a href="#">Library</a> — Research databases and library services</li>
-            <li><a href="#">Self-Service</a> — Student registration and records</li>
+            <li>
+              <a href="#">Workday</a> — HR, payroll, and administrative tasks
+            </li>
+            <li>
+              <a href="#">Library</a> — Research databases and library services
+            </li>
+            <li>
+              <a href="#">Self-Service</a> — Student registration and records
+            </li>
           </ul>
         </aside>
       </section>
